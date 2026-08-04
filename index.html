@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyber Arcade - Web Gaming Hub</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <!-- Main App Shell -->
+  <div class="app-shell">
+    <!-- Header Navbar -->
+    <header class="navbar glass-panel">
+      <div class="brand">
+        <span class="brand-logo">🕹️</span>
+        <h1>CYBER <span>ARCADE</span></h1>
+      </div>
+
+      <!-- Navigation Category Filters -->
+      <nav class="nav-filters">
+        <button class="nav-tab active" data-category="all">⚡ All Games</button>
+        <button class="nav-tab" data-category="strategy">🧠 Strategy</button>
+        <button class="nav-tab" data-category="arcade">👾 Arcade</button>
+        <button class="nav-tab" data-category="puzzle">🧩 Puzzle</button>
+      </nav>
+
+      <div class="navbar-right">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="game-search-input" placeholder="Search games...">
+        </div>
+        <button id="global-sound-btn" class="icon-btn" title="Toggle Sound">🔊</button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Welcome Banner -->
+      <section class="hero-banner glass-panel">
+        <div class="hero-text">
+          <h2>PLAY INSTANT WEB GAMES</h2>
+          <p>Switch seamlessly between games in your browser. No downloads required!</p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-badge">
+            <span class="stat-value" id="game-count-badge">7</span>
+            <span class="stat-label">Games Available</span>
+          </div>
+          <div class="stat-badge">
+            <span class="stat-value">Instant</span>
+            <span class="stat-label">Fast Loading</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Game Catalogue Grid -->
+      <section class="catalogue-section">
+        <div class="section-header">
+          <h3 id="catalogue-title">Featured Games</h3>
+        </div>
+
+        <div id="game-grid" class="game-grid">
+          <!-- Dynamically Rendered Game Cards -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Fullscreen Game Viewport Stage Modal -->
+  <div id="game-stage-modal" class="stage-overlay hidden">
+    <div class="stage-container glass-panel">
+      <header class="stage-header">
+        <div class="stage-info">
+          <button id="back-to-hub-btn" class="btn btn-secondary">⬅ Back to Arcade</button>
+          <h2 id="active-game-title">Game Title</h2>
+        </div>
+        <div class="stage-actions">
+          <button id="stage-fullscreen-btn" class="icon-btn" title="Fullscreen">⛶</button>
+          <button id="stage-close-btn" class="icon-btn" title="Close Stage">✕</button>
+        </div>
+      </header>
+
+      <div id="game-viewport" class="game-viewport">
+        <!-- Active Game Component Rendered Here -->
+      </div>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="games/chain-reaction.js"></script>
+  <script src="games/tictactoe.js"></script>
+  <script src="games/snake.js"></script>
+  <script src="games/puzzle2048.js"></script>
+  <script src="games/memory.js"></script>
+  <script src="games/pong.js"></script>
+  <script src="games/brick-breaker.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
