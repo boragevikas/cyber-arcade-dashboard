@@ -1,7 +1,7 @@
 :root {
   --bg-color: #060911;
-  --panel-bg: rgba(15, 23, 42, 0.75);
-  --panel-border: rgba(255, 255, 255, 0.08);
+  --panel-bg: rgba(15, 23, 42, 0.85);
+  --panel-border: rgba(255, 255, 255, 0.1);
   --text-main: #f8fafc;
   --text-muted: #94a3b8;
   
@@ -33,9 +33,9 @@ body {
 
 .bg-glow {
   position: fixed;
-  width: 800px;
-  height: 800px;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.1) 0%, rgba(129, 140, 248, 0.06) 40%, rgba(0, 0, 0, 0) 70%);
+  width: 900px;
+  height: 900px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, rgba(129, 140, 248, 0.08) 40%, rgba(0, 0, 0, 0) 70%);
   top: 30%;
   left: 50%;
   transform: translate(-50%, -50%);
@@ -45,7 +45,7 @@ body {
 }
 
 .app-shell {
-  max-width: 1280px;
+  max-width: 1380px;
   margin: 0 auto;
   padding: 20px;
   display: flex;
@@ -62,12 +62,12 @@ body {
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--panel-border);
   border-radius: 20px;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
 }
 
 /* Navbar */
 .navbar {
-  padding: 14px 24px;
+  padding: 16px 28px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -82,12 +82,12 @@ body {
 }
 
 .brand-logo {
-  font-size: 2rem;
-  filter: drop-shadow(0 0 10px var(--accent-cyan));
+  font-size: 2.2rem;
+  filter: drop-shadow(0 0 12px var(--accent-cyan));
 }
 
 .brand h1 {
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   font-weight: 900;
   letter-spacing: 2px;
 }
@@ -100,9 +100,9 @@ body {
 .nav-filters {
   display: flex;
   gap: 8px;
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(0, 0, 0, 0.4);
   padding: 6px;
-  border-radius: 12px;
+  border-radius: 14px;
   border: 1px solid var(--panel-border);
 }
 
@@ -110,40 +110,40 @@ body {
   background: transparent;
   border: none;
   color: var(--text-muted);
-  padding: 8px 16px;
-  border-radius: 8px;
+  padding: 10px 18px;
+  border-radius: 10px;
   font-family: var(--font-family);
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .nav-tab:hover {
   color: var(--text-main);
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .nav-tab.active {
   background: linear-gradient(135deg, var(--accent-cyan), #0284c7);
   color: #000;
-  font-weight: 700;
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+  font-weight: 800;
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
 }
 
 .navbar-right {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 
 .search-box {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   background: rgba(0, 0, 0, 0.4);
   border: 1px solid var(--panel-border);
-  padding: 8px 14px;
+  padding: 10px 16px;
   border-radius: 12px;
 }
 
@@ -153,21 +153,21 @@ body {
   outline: none;
   color: var(--text-main);
   font-family: var(--font-family);
-  font-size: 0.9rem;
-  width: 140px;
+  font-size: 0.95rem;
+  width: 160px;
 }
 
 .icon-btn {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--panel-border);
   color: var(--text-main);
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 12px;
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -179,16 +179,16 @@ body {
 
 /* Hero Banner */
 .hero-banner {
-  padding: 30px;
+  padding: 32px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 20px;
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.8), rgba(56, 189, 248, 0.1));
+  gap: 24px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(56, 189, 248, 0.12));
 }
 
 .hero-text h2 {
-  font-size: 1.8rem;
+  font-size: 2rem;
   font-weight: 900;
   letter-spacing: 1px;
   background: linear-gradient(to right, #ffffff, var(--accent-cyan));
@@ -198,8 +198,8 @@ body {
 
 .hero-text p {
   color: var(--text-muted);
-  margin-top: 6px;
-  font-size: 0.95rem;
+  margin-top: 8px;
+  font-size: 1rem;
 }
 
 .hero-stats {
@@ -210,20 +210,20 @@ body {
 .stat-badge {
   background: rgba(0, 0, 0, 0.4);
   border: 1px solid var(--panel-border);
-  padding: 12px 20px;
-  border-radius: 14px;
+  padding: 14px 24px;
+  border-radius: 16px;
   text-align: center;
 }
 
 .stat-value {
-  font-size: 1.4rem;
+  font-size: 1.6rem;
   font-weight: 800;
   color: var(--accent-cyan);
   display: block;
 }
 
 .stat-label {
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   color: var(--text-muted);
   text-transform: uppercase;
 }
@@ -232,18 +232,18 @@ body {
 .catalogue-section {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }
 
 .section-header h3 {
-  font-size: 1.3rem;
-  font-weight: 700;
+  font-size: 1.4rem;
+  font-weight: 800;
 }
 
 .game-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
 }
 
 /* Game Card */
@@ -251,21 +251,19 @@ body {
   background: var(--panel-bg);
   backdrop-filter: blur(12px);
   border: 1px solid var(--panel-border);
-  border-radius: 18px;
-  padding: 20px;
+  border-radius: 20px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 16px;
+  gap: 18px;
   transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  position: relative;
-  overflow: hidden;
 }
 
 .game-card:hover {
   transform: translateY(-6px);
   border-color: var(--accent-cyan);
-  box-shadow: 0 15px 30px rgba(56, 189, 248, 0.2);
+  box-shadow: 0 20px 40px rgba(56, 189, 248, 0.25);
 }
 
 .card-top {
@@ -275,21 +273,21 @@ body {
 }
 
 .card-icon {
-  font-size: 2.5rem;
+  font-size: 2.8rem;
   background: rgba(255, 255, 255, 0.05);
-  width: 60px;
-  height: 60px;
-  border-radius: 14px;
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
 .category-tag {
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 700;
   text-transform: uppercase;
-  padding: 4px 10px;
+  padding: 6px 12px;
   border-radius: 20px;
   background: rgba(56, 189, 248, 0.15);
   color: var(--accent-cyan);
@@ -297,38 +295,38 @@ body {
 }
 
 .card-info h4 {
-  font-size: 1.2rem;
-  font-weight: 700;
-  margin-bottom: 6px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 8px;
 }
 
 .card-info p {
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   color: var(--text-muted);
-  line-height: 1.4;
+  line-height: 1.5;
 }
 
 .card-bottom {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 8px;
+  margin-top: 10px;
 }
 
 .players-badge {
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   color: var(--text-muted);
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
 }
 
 .btn {
-  padding: 10px 20px;
-  border-radius: 10px;
+  padding: 12px 24px;
+  border-radius: 12px;
   font-family: var(--font-family);
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   border: none;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -337,12 +335,12 @@ body {
 .btn-primary {
   background: linear-gradient(135deg, var(--accent-cyan), #0077ff);
   color: #000;
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+  box-shadow: 0 0 25px rgba(56, 189, 248, 0.6);
 }
 
 .btn-secondary {
@@ -355,12 +353,12 @@ body {
   background: rgba(255, 255, 255, 0.2);
 }
 
-/* Fullscreen Stage Overlay Modal */
+/* ENLARGED Viewport Stage Modal */
 .stage-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(4, 7, 13, 0.9);
-  backdrop-filter: blur(12px);
+  background: rgba(3, 6, 12, 0.92);
+  backdrop-filter: blur(16px);
   z-index: 100;
   display: flex;
   justify-content: center;
@@ -376,15 +374,15 @@ body {
 
 .stage-container {
   width: 100%;
-  max-width: 960px;
-  height: 90vh;
+  max-width: 1120px; /* ENLARGED SCREEN SIZE */
+  height: 92vh; /* ENLARGED SCREEN SIZE */
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
 
 .stage-header {
-  padding: 14px 20px;
+  padding: 16px 24px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -398,23 +396,99 @@ body {
 }
 
 .stage-info h2 {
-  font-size: 1.3rem;
-  font-weight: 700;
+  font-size: 1.4rem;
+  font-weight: 800;
 }
 
 .stage-actions {
   display: flex;
-  gap: 10px;
+  gap: 12px;
 }
 
 .game-viewport {
   flex: 1;
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
   overflow-y: auto;
-  padding: 16px;
+  padding: 24px;
   position: relative;
+}
+
+/* Game Instructions Banner */
+.game-instructions-card {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--panel-border);
+  border-radius: 16px;
+  padding: 18px 24px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.game-instructions-card h4 {
+  font-size: 1.1rem;
+  color: var(--accent-cyan);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.game-instructions-card p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* Custom Victory Glassmorphism Modal */
+.victory-modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(12px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 200;
+  padding: 20px;
+}
+
+.victory-card {
+  max-width: 480px;
+  width: 90%;
+  padding: 36px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(56, 189, 248, 0.2));
+  border: 1px solid var(--accent-cyan);
+  box-shadow: 0 0 40px rgba(56, 189, 248, 0.4);
+  border-radius: 24px;
+}
+
+.victory-card .trophy {
+  font-size: 4.5rem;
+  animation: bounce 1s infinite alternate ease-in-out;
+}
+
+@keyframes bounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-12px); }
+}
+
+.victory-card h2 {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--accent-cyan);
+}
+
+.victory-card p {
+  font-size: 1.05rem;
+  color: var(--text-main);
 }
 
 /* Responsive Breakpoints */

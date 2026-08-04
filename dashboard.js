@@ -9,7 +9,8 @@ class CyberArcadeDashboard {
         icon: '⚡',
         description: 'Strategic cell explosion game with Shields, Atom Bombs, and Freeze power-ups!',
         players: '2 - 8 Players',
-        launch: () => window.ChainReactionGameComponent.render(this.viewportEl)
+        launch: () => window.ChainReactionGameComponent.render(this.viewportEl),
+        destroy: () => window.ChainReactionGameComponent.destroy && window.ChainReactionGameComponent.destroy()
       },
       {
         id: 'tictactoe',
@@ -18,7 +19,8 @@ class CyberArcadeDashboard {
         icon: '❌',
         description: 'Classic 3x3 and 5x5 Tic Tac Toe with Neon Glow and Unbeatable AI Bot!',
         players: '1 - 2 Players',
-        launch: () => window.TicTacToeGameComponent.render(this.viewportEl)
+        launch: () => window.TicTacToeGameComponent.render(this.viewportEl),
+        destroy: () => window.TicTacToeGameComponent.destroy && window.TicTacToeGameComponent.destroy()
       },
       {
         id: 'snake',
@@ -27,7 +29,8 @@ class CyberArcadeDashboard {
         icon: '🐍',
         description: 'Classic snake arcade game with speed boosts, portal warps, and neon particle trails!',
         players: '1 Player',
-        launch: () => window.SnakeGameComponent.render(this.viewportEl)
+        launch: () => window.SnakeGameComponent.render(this.viewportEl),
+        destroy: () => window.SnakeGameComponent.destroy && window.SnakeGameComponent.destroy()
       },
       {
         id: 'puzzle2048',
@@ -36,7 +39,8 @@ class CyberArcadeDashboard {
         icon: '🧩',
         description: 'Slide and combine matching tiles to reach the elusive 2048 neon tile!',
         players: '1 Player',
-        launch: () => window.Puzzle2048Component.render(this.viewportEl)
+        launch: () => window.Puzzle2048Component.render(this.viewportEl),
+        destroy: () => window.Puzzle2048Component.destroy && window.Puzzle2048Component.destroy()
       },
       {
         id: 'memory',
@@ -45,7 +49,8 @@ class CyberArcadeDashboard {
         icon: '🃏',
         description: 'Flip and match card pairs in as few moves as possible before time runs out!',
         players: '1 Player',
-        launch: () => window.MemoryGameComponent.render(this.viewportEl)
+        launch: () => window.MemoryGameComponent.render(this.viewportEl),
+        destroy: () => window.MemoryGameComponent.destroy && window.MemoryGameComponent.destroy()
       },
       {
         id: 'pong',
@@ -54,7 +59,8 @@ class CyberArcadeDashboard {
         icon: '🏓',
         description: 'Fast-paced retro table tennis against an adaptive AI paddle bot!',
         players: '1 Player vs AI',
-        launch: () => window.PongGameComponent.render(this.viewportEl)
+        launch: () => window.PongGameComponent.render(this.viewportEl),
+        destroy: () => window.PongGameComponent.destroy && window.PongGameComponent.destroy()
       },
       {
         id: 'brick-breaker',
@@ -63,7 +69,8 @@ class CyberArcadeDashboard {
         icon: '🧱',
         description: 'Smash neon bricks with your paddle and collect multi-ball power-ups!',
         players: '1 Player',
-        launch: () => window.BrickBreakerComponent.render(this.viewportEl)
+        launch: () => window.BrickBreakerComponent.render(this.viewportEl),
+        destroy: () => window.BrickBreakerComponent.destroy && window.BrickBreakerComponent.destroy()
       }
     ];
 
@@ -169,6 +176,8 @@ class CyberArcadeDashboard {
   }
 
   openGame(gameId) {
+    this.closeCurrentActiveGame();
+
     const game = this.games.find(g => g.id === gameId);
     if (!game) return;
 
@@ -181,11 +190,21 @@ class CyberArcadeDashboard {
     this.stageModalEl.classList.remove('hidden');
   }
 
-  closeStage() {
-    sounds.playClick();
-    this.stageModalEl.classList.add('hidden');
+  closeCurrentActiveGame() {
+    if (this.activeGameId) {
+      const activeGame = this.games.find(g => g.id === this.activeGameId);
+      if (activeGame && activeGame.destroy) {
+        activeGame.destroy();
+      }
+    }
     this.viewportEl.innerHTML = '';
     this.activeGameId = null;
+  }
+
+  closeStage() {
+    sounds.playClick();
+    this.closeCurrentActiveGame();
+    this.stageModalEl.classList.add('hidden');
 
     if (document.fullscreenElement) {
       document.exitFullscreen().catch(() => {});
